@@ -54,7 +54,7 @@ total resource use. Reproduce with `bench/bench.py`.
 | Shutdown (SIGTERM to exit) | 2.1 s | 7.7 s | 0.1 s |
 | ONVIF `GetProfiles` latency, p50 / p99 | 0.8 / 1.1 ms | 1.0 / 1.6 ms | 0.13 / 0.33 ms |
 | Service CPU at steady state | 1.4 % of a core | 1.4 % | 0.35 % |
-| Install footprint (without FFmpeg) | 25 MB venv + Python 3.13 | same | 4.8 MB binary |
+| Install footprint (without FFmpeg) | 52 MB venv (with dev tools) + Python 3.13 | same | 4.8 MB binary |
 
 What this does not show: transcoding speed and stream quality are FFmpeg's and
 do not change, and Docker image sizes were not measured.
