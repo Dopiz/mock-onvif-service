@@ -27,7 +27,7 @@ Background tasks: watchdog (15 s), orphan scan of ./data (1 h), log sweep (24 h)
 | | Python | Rust |
 |---|---|---|
 | ONVIF endpoints | one `onvif_server.py` process per camera (~25 MB each), or the opt-in dispatcher | always in-process: one listener per camera in the same binary |
-| Service memory with 6 cameras | ~25 MB + 25 MB per camera | ~7 MB in total (FFmpeg processes not counted, same as before) |
+| Service memory | see [Benchmark](#benchmark) | see [Benchmark](#benchmark) |
 | Per-camera LAN IP | macvlan only | macvlan **or** IP alias, selectable per upload, plus one IP per batch |
 | ONVIF start failure | detected after a 1 s sleep | detected immediately (the bind fails) |
 | Install | Python 3.13 + uv + venv | one binary (Web UI included) |
@@ -37,6 +37,27 @@ Background tasks: watchdog (15 s), orphan scan of ./data (1 h), log sweep (24 h)
 | Batch where no camera starts | `201` with an empty list | the first error, and the shared files are removed |
 
 `ONVIF_DISPATCHER_ENABLED` is ignored: the in-process model is the only one.
+
+## Benchmark
+
+50 cameras from one upload (batch), 4 vCPU Linux VM, one run per variant.
+FFmpeg processes are excluded: they are the same in every variant and dominate
+total resource use. Reproduce with `bench/bench.py`.
+
+| | Python, subprocess mode (default) | Python, dispatcher mode | Rust |
+|---|---|---|---|
+| Service memory, 50 cameras (PSS) | 1108 MB | 48 MB | 6 MB |
+| Service memory, idle | 37 MB | 43 MB | 4.5 MB |
+| Service processes / threads | 51 / 354 | 1 / 104 | 1 / 7 |
+| Create 49 cameras (after the shared transcode) | 4.3 s | 1.6 s | 1.3 s |
+| Restart: all 50 cameras back | 3.5 s | 0.8 s | 0.3 s |
+| Shutdown (SIGTERM to exit) | 2.1 s | 7.7 s | 0.1 s |
+| ONVIF `GetProfiles` latency, p50 / p99 | 0.8 / 1.1 ms | 1.0 / 1.6 ms | 0.13 / 0.33 ms |
+| Service CPU at steady state | 1.4 % of a core | 1.4 % | 0.35 % |
+| Install footprint (without FFmpeg) | 25 MB venv + Python 3.13 | same | 4.8 MB binary |
+
+What this does not show: transcoding speed and stream quality are FFmpeg's and
+do not change, and Docker image sizes were not measured.
 
 ## Build and run
 
