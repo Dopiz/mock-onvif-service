@@ -46,3 +46,6 @@ start.sh
 
 # Logs
 *.log
+
+# Rust build output
+rust/target/

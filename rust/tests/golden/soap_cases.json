@@ -1,0 +1,1028 @@
+[
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetDeviceInformation xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetDeviceInformation></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetDeviceInformationResponse><tds:Manufacturer>MockONVIF</tds:Manufacturer><tds:Model>12001-8c058bc4</tds:Model><tds:FirmwareVersion>1.0.2</tds:FirmwareVersion><tds:SerialNumber>8c058bc4-1111-4222-8333-444455556666</tds:SerialNumber><tds:HardwareId>dopiz-8c058bc4</tds:HardwareId></tds:GetDeviceInformationResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetCapabilities xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetCapabilities></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetCapabilitiesResponse><tds:Capabilities><tt:Device><tt:XAddr>http://192.168.1.10:12001/onvif/device_service</tt:XAddr></tt:Device><tt:Media><tt:XAddr>http://192.168.1.10:12001/onvif/media_service</tt:XAddr></tt:Media></tds:Capabilities></tds:GetCapabilitiesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetServices xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetServices></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetServicesResponse><tds:Service><tds:Namespace>http://www.onvif.org/ver10/device/wsdl</tds:Namespace><tds:XAddr>http://192.168.1.10:12001/onvif/device_service</tds:XAddr><tds:Version><tt:Major>2</tt:Major><tt:Minor>0</tt:Minor></tds:Version></tds:Service><tds:Service><tds:Namespace>http://www.onvif.org/ver10/media/wsdl</tds:Namespace><tds:XAddr>http://192.168.1.10:12001/onvif/media_service</tds:XAddr><tds:Version><tt:Major>2</tt:Major><tt:Minor>0</tt:Minor></tds:Version></tds:Service></tds:GetServicesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetScopes xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetScopes></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetScopesResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "device",
+  "request": "this is not xml",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "device",
+  "request": "",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetProfiles xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetProfiles></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetProfilesResponse><trt:Profiles token=\"Profile_1\" fixed=\"true\"><tt:Name>MainProfile</tt:Name><tt:VideoSourceConfiguration token=\"VideoSource_1\"><tt:Name>VideoSourceConfig</tt:Name><tt:SourceToken>VideoSource_1</tt:SourceToken><tt:Bounds x=\"0\" y=\"0\" width=\"1920\" height=\"1080\"/></tt:VideoSourceConfiguration><tt:VideoEncoderConfiguration token=\"VideoEncoder_1\"><tt:Name>VideoEncoderConfig</tt:Name><tt:Encoding>H264</tt:Encoding><tt:Resolution><tt:Width>1920</tt:Width><tt:Height>1080</tt:Height></tt:Resolution><tt:Quality>5</tt:Quality><tt:RateControl><tt:FrameRateLimit>30.0</tt:FrameRateLimit><tt:BitrateLimit>4096</tt:BitrateLimit></tt:RateControl></tt:VideoEncoderConfiguration><tt:AudioSourceConfiguration token=\"AudioSource_1\"><tt:Name>AudioSourceConfig</tt:Name><tt:SourceToken>AudioSource_1</tt:SourceToken></tt:AudioSourceConfiguration><tt:AudioEncoderConfiguration token=\"AudioEncoder_1\"><tt:Name>AudioEncoderConfig</tt:Name><tt:Encoding>AAC</tt:Encoding><tt:Bitrate>128</tt:Bitrate><tt:SampleRate>16000</tt:SampleRate><tt:SessionTimeout>PT60S</tt:SessionTimeout></tt:AudioEncoderConfiguration><tt:AudioOutputConfiguration token=\"AudioOutput_1\"><tt:Name>AudioOutputConfig</tt:Name><tt:OutputToken>AudioOutput_1</tt:OutputToken></tt:AudioOutputConfiguration></trt:Profiles></trt:GetProfilesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_1</a:ProfileToken></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_2</a:ProfileToken></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetSnapshotUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_1</a:ProfileToken></a:GetSnapshotUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetSnapshotUriResponse><trt:MediaUri><tt:Uri>http://192.168.1.10:12001/snapshot.jpg</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT10S</tt:Timeout></trt:MediaUri></trt:GetSnapshotUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetVideoSources xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetVideoSources></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetVideoSourcesResponse><trt:VideoSources token=\"VideoSource_1\"><tt:Framerate>30.0</tt:Framerate><tt:Resolution><tt:Width>1920</tt:Width><tt:Height>1080</tt:Height></tt:Resolution></trt:VideoSources></trt:GetVideoSourcesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioSources xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioSources></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioSourcesResponse><trt:AudioSources token=\"AudioSource_1\"><tt:Channels>1</tt:Channels></trt:AudioSources></trt:GetAudioSourcesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioSourceConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioSourceConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioSourceConfigurationsResponse><trt:Configurations token=\"AudioSource_1\"><tt:Name>AudioSourceConfig</tt:Name><tt:SourceToken>AudioSource_1</tt:SourceToken></trt:Configurations></trt:GetAudioSourceConfigurationsResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioEncoderConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioEncoderConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioEncoderConfigurationsResponse><trt:Configurations token=\"AudioEncoder_1\"><tt:Name>AudioEncoderConfig</tt:Name><tt:Encoding>AAC</tt:Encoding><tt:Bitrate>128</tt:Bitrate><tt:SampleRate>16000</tt:SampleRate><tt:SessionTimeout>PT60S</tt:SessionTimeout></trt:Configurations></trt:GetAudioEncoderConfigurationsResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetVideoEncoderConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetVideoEncoderConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetVideoEncoderConfigurationsResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<broken",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "main",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1920,
+   "height": 1080,
+   "fps": 30.0,
+   "video_bitrate_kbps": 4096,
+   "audio_bitrate_kbps": 128,
+   "server_port": 12001
+  },
+  "service": "media",
+  "request": "<e:Envelope xmlns:e=\"http://schemas.xmlsoap.org/soap/envelope/\"><e:Body><GetProfiles xmlns=\"http://www.onvif.org/ver10/media/wsdl\"/></e:Body></e:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12001,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetDeviceInformation xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetDeviceInformation></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetDeviceInformationResponse><tds:Manufacturer>MockONVIF</tds:Manufacturer><tds:Model>80-8c058bc4</tds:Model><tds:FirmwareVersion>1.0.2</tds:FirmwareVersion><tds:SerialNumber>8c058bc4-1111-4222-8333-444455556666</tds:SerialNumber><tds:HardwareId>dopiz-8c058bc4</tds:HardwareId></tds:GetDeviceInformationResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetCapabilities xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetCapabilities></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetCapabilitiesResponse><tds:Capabilities><tt:Device><tt:XAddr>http://192.168.1.10:80/onvif/device_service</tt:XAddr></tt:Device><tt:Media><tt:XAddr>http://192.168.1.10:80/onvif/media_service</tt:XAddr></tt:Media></tds:Capabilities></tds:GetCapabilitiesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetServices xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetServices></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetServicesResponse><tds:Service><tds:Namespace>http://www.onvif.org/ver10/device/wsdl</tds:Namespace><tds:XAddr>http://192.168.1.10:80/onvif/device_service</tds:XAddr><tds:Version><tt:Major>2</tt:Major><tt:Minor>0</tt:Minor></tds:Version></tds:Service><tds:Service><tds:Namespace>http://www.onvif.org/ver10/media/wsdl</tds:Namespace><tds:XAddr>http://192.168.1.10:80/onvif/media_service</tds:XAddr><tds:Version><tt:Major>2</tt:Major><tt:Minor>0</tt:Minor></tds:Version></tds:Service></tds:GetServicesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetScopes xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetScopes></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetScopesResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "device",
+  "request": "this is not xml",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "device",
+  "request": "",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetProfiles xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetProfiles></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetProfilesResponse><trt:Profiles token=\"Profile_1\" fixed=\"true\"><tt:Name>MainProfile</tt:Name><tt:VideoSourceConfiguration token=\"VideoSource_1\"><tt:Name>VideoSourceConfig</tt:Name><tt:SourceToken>VideoSource_1</tt:SourceToken><tt:Bounds x=\"0\" y=\"0\" width=\"1280\" height=\"720\"/></tt:VideoSourceConfiguration><tt:VideoEncoderConfiguration token=\"VideoEncoder_1\"><tt:Name>VideoEncoderConfig</tt:Name><tt:Encoding>H264</tt:Encoding><tt:Resolution><tt:Width>1280</tt:Width><tt:Height>720</tt:Height></tt:Resolution><tt:Quality>5</tt:Quality><tt:RateControl><tt:FrameRateLimit>29.97</tt:FrameRateLimit><tt:BitrateLimit>2560</tt:BitrateLimit></tt:RateControl></tt:VideoEncoderConfiguration><tt:AudioSourceConfiguration token=\"AudioSource_1\"><tt:Name>AudioSourceConfig</tt:Name><tt:SourceToken>AudioSource_1</tt:SourceToken></tt:AudioSourceConfiguration><tt:AudioEncoderConfiguration token=\"AudioEncoder_1\"><tt:Name>AudioEncoderConfig</tt:Name><tt:Encoding>AAC</tt:Encoding><tt:Bitrate>64</tt:Bitrate><tt:SampleRate>16000</tt:SampleRate><tt:SessionTimeout>PT60S</tt:SessionTimeout></tt:AudioEncoderConfiguration><tt:AudioOutputConfiguration token=\"AudioOutput_1\"><tt:Name>AudioOutputConfig</tt:Name><tt:OutputToken>AudioOutput_1</tt:OutputToken></tt:AudioOutputConfiguration></trt:Profiles><trt:Profiles token=\"Profile_2\" fixed=\"true\"><tt:Name>SubProfile_360p</tt:Name><tt:VideoSourceConfiguration token=\"VideoSource_2\"><tt:Name>VideoSourceConfig</tt:Name><tt:SourceToken>VideoSource_1</tt:SourceToken><tt:Bounds x=\"0\" y=\"0\" width=\"640\" height=\"360\"/></tt:VideoSourceConfiguration><tt:VideoEncoderConfiguration token=\"VideoEncoder_2\"><tt:Name>VideoEncoderConfig</tt:Name><tt:Encoding>H264</tt:Encoding><tt:Resolution><tt:Width>640</tt:Width><tt:Height>360</tt:Height></tt:Resolution><tt:Quality>5</tt:Quality><tt:RateControl><tt:FrameRateLimit>24</tt:FrameRateLimit><tt:BitrateLimit>750</tt:BitrateLimit></tt:RateControl></tt:VideoEncoderConfiguration><tt:AudioSourceConfiguration token=\"AudioSource_1\"><tt:Name>AudioSourceConfig</tt:Name><tt:SourceToken>AudioSource_1</tt:SourceToken></tt:AudioSourceConfiguration><tt:AudioEncoderConfiguration token=\"AudioEncoder_1\"><tt:Name>AudioEncoderConfig</tt:Name><tt:Encoding>AAC</tt:Encoding><tt:Bitrate>64</tt:Bitrate><tt:SampleRate>16000</tt:SampleRate><tt:SessionTimeout>PT60S</tt:SessionTimeout></tt:AudioEncoderConfiguration><tt:AudioOutputConfiguration token=\"AudioOutput_1\"><tt:Name>AudioOutputConfig</tt:Name><tt:OutputToken>AudioOutput_1</tt:OutputToken></tt:AudioOutputConfiguration></trt:Profiles></trt:GetProfilesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_1</a:ProfileToken></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_2</a:ProfileToken></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666_sub</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetSnapshotUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_1</a:ProfileToken></a:GetSnapshotUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetSnapshotUriResponse><trt:MediaUri><tt:Uri>http://192.168.1.10:80/snapshot.jpg</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT10S</tt:Timeout></trt:MediaUri></trt:GetSnapshotUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetVideoSources xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetVideoSources></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetVideoSourcesResponse><trt:VideoSources token=\"VideoSource_1\"><tt:Framerate>29.97</tt:Framerate><tt:Resolution><tt:Width>1280</tt:Width><tt:Height>720</tt:Height></tt:Resolution></trt:VideoSources></trt:GetVideoSourcesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioSources xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioSources></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioSourcesResponse><trt:AudioSources token=\"AudioSource_1\"><tt:Channels>1</tt:Channels></trt:AudioSources></trt:GetAudioSourcesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioSourceConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioSourceConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioSourceConfigurationsResponse><trt:Configurations token=\"AudioSource_1\"><tt:Name>AudioSourceConfig</tt:Name><tt:SourceToken>AudioSource_1</tt:SourceToken></trt:Configurations></trt:GetAudioSourceConfigurationsResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioEncoderConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioEncoderConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioEncoderConfigurationsResponse><trt:Configurations token=\"AudioEncoder_1\"><tt:Name>AudioEncoderConfig</tt:Name><tt:Encoding>AAC</tt:Encoding><tt:Bitrate>64</tt:Bitrate><tt:SampleRate>16000</tt:SampleRate><tt:SessionTimeout>PT60S</tt:SessionTimeout></trt:Configurations></trt:GetAudioEncoderConfigurationsResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetVideoEncoderConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetVideoEncoderConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetVideoEncoderConfigurationsResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<broken",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "sub",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 1280,
+   "height": 720,
+   "fps": 29.97,
+   "video_bitrate_kbps": 2560,
+   "audio_bitrate_kbps": 64,
+   "sub_profile": true,
+   "server_port": 80,
+   "shared_video_id": "shared-1"
+  },
+  "service": "media",
+  "request": "<e:Envelope xmlns:e=\"http://schemas.xmlsoap.org/soap/envelope/\"><e:Body><GetProfiles xmlns=\"http://www.onvif.org/ver10/media/wsdl\"/></e:Body></e:Envelope>",
+  "host": "192.168.1.10",
+  "port": 80,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetDeviceInformation xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetDeviceInformation></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetDeviceInformationResponse><tds:Manufacturer>Evil &lt;Cam&gt; &amp; \"Co\"</tds:Manufacturer><tds:Model>12999-8c058bc4</tds:Model><tds:FirmwareVersion>1.0.2</tds:FirmwareVersion><tds:SerialNumber>8c058bc4-1111-4222-8333-444455556666</tds:SerialNumber><tds:HardwareId>dopiz-8c058bc4</tds:HardwareId></tds:GetDeviceInformationResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetCapabilities xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetCapabilities></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetCapabilitiesResponse><tds:Capabilities><tt:Device><tt:XAddr>http://192.168.1.10:12999/onvif/device_service</tt:XAddr></tt:Device><tt:Media><tt:XAddr>http://192.168.1.10:12999/onvif/media_service</tt:XAddr></tt:Media></tds:Capabilities></tds:GetCapabilitiesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetServices xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetServices></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetServicesResponse><tds:Service><tds:Namespace>http://www.onvif.org/ver10/device/wsdl</tds:Namespace><tds:XAddr>http://192.168.1.10:12999/onvif/device_service</tds:XAddr><tds:Version><tt:Major>2</tt:Major><tt:Minor>0</tt:Minor></tds:Version></tds:Service><tds:Service><tds:Namespace>http://www.onvif.org/ver10/media/wsdl</tds:Namespace><tds:XAddr>http://192.168.1.10:12999/onvif/media_service</tds:XAddr><tds:Version><tt:Major>2</tt:Major><tt:Minor>0</tt:Minor></tds:Version></tds:Service></tds:GetServicesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "device",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetScopes xmlns:a=\"http://www.onvif.org/ver10/device/wsdl\"></a:GetScopes></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:GetScopesResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "device",
+  "request": "this is not xml",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "device",
+  "request": "",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><tds:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetProfiles xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetProfiles></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetProfilesResponse><trt:Profiles token=\"Profile_1\" fixed=\"true\"><tt:Name>MainProfile</tt:Name><tt:VideoSourceConfiguration token=\"VideoSource_1\"><tt:Name>VideoSourceConfig</tt:Name><tt:SourceToken>VideoSource_1</tt:SourceToken><tt:Bounds x=\"0\" y=\"0\" width=\"640\" height=\"480\"/></tt:VideoSourceConfiguration><tt:VideoEncoderConfiguration token=\"VideoEncoder_1\"><tt:Name>VideoEncoderConfig</tt:Name><tt:Encoding>H264</tt:Encoding><tt:Resolution><tt:Width>640</tt:Width><tt:Height>480</tt:Height></tt:Resolution><tt:Quality>5</tt:Quality><tt:RateControl><tt:FrameRateLimit>15.0</tt:FrameRateLimit><tt:BitrateLimit>512</tt:BitrateLimit></tt:RateControl></tt:VideoEncoderConfiguration><tt:AudioSourceConfiguration token=\"AudioSource_1\"><tt:Name>AudioSourceConfig</tt:Name><tt:SourceToken>AudioSource_1</tt:SourceToken></tt:AudioSourceConfiguration><tt:AudioEncoderConfiguration token=\"AudioEncoder_1\"><tt:Name>AudioEncoderConfig</tt:Name><tt:Encoding>AAC</tt:Encoding><tt:Bitrate>64</tt:Bitrate><tt:SampleRate>16000</tt:SampleRate><tt:SessionTimeout>PT60S</tt:SessionTimeout></tt:AudioEncoderConfiguration><tt:AudioOutputConfiguration token=\"AudioOutput_1\"><tt:Name>AudioOutputConfig</tt:Name><tt:OutputToken>AudioOutput_1</tt:OutputToken></tt:AudioOutputConfiguration></trt:Profiles></trt:GetProfilesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_1</a:ProfileToken></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_2</a:ProfileToken></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetStreamUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetStreamUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT60S</tt:Timeout></trt:MediaUri></trt:GetStreamUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetSnapshotUri xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"><a:ProfileToken>Profile_1</a:ProfileToken></a:GetSnapshotUri></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetSnapshotUriResponse><trt:MediaUri><tt:Uri>http://192.168.1.10:12999/snapshot.jpg</tt:Uri><tt:InvalidAfterConnect>false</tt:InvalidAfterConnect><tt:InvalidAfterReboot>false</tt:InvalidAfterReboot><tt:Timeout>PT10S</tt:Timeout></trt:MediaUri></trt:GetSnapshotUriResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetVideoSources xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetVideoSources></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetVideoSourcesResponse><trt:VideoSources token=\"VideoSource_1\"><tt:Framerate>15.0</tt:Framerate><tt:Resolution><tt:Width>640</tt:Width><tt:Height>480</tt:Height></tt:Resolution></trt:VideoSources></trt:GetVideoSourcesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioSources xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioSources></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioSourcesResponse><trt:AudioSources token=\"AudioSource_1\"><tt:Channels>1</tt:Channels></trt:AudioSources></trt:GetAudioSourcesResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioSourceConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioSourceConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioSourceConfigurationsResponse><trt:Configurations token=\"AudioSource_1\"><tt:Name>AudioSourceConfig</tt:Name><tt:SourceToken>AudioSource_1</tt:SourceToken></trt:Configurations></trt:GetAudioSourceConfigurationsResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetAudioEncoderConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetAudioEncoderConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetAudioEncoderConfigurationsResponse><trt:Configurations token=\"AudioEncoder_1\"><tt:Name>AudioEncoderConfig</tt:Name><tt:Encoding>AAC</tt:Encoding><tt:Bitrate>64</tt:Bitrate><tt:SampleRate>16000</tt:SampleRate><tt:SessionTimeout>PT60S</tt:SessionTimeout></trt:Configurations></trt:GetAudioEncoderConfigurationsResponse></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><a:GetVideoEncoderConfigurations xmlns:a=\"http://www.onvif.org/ver10/media/wsdl\"></a:GetVideoEncoderConfigurations></s:Body></s:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:GetVideoEncoderConfigurationsResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<broken",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "context": "hostile",
+  "ctx": {
+   "camera_id": "8c058bc4-1111-4222-8333-444455556666",
+   "rtsp_url": "rtsp://192.168.1.10:8554/8c058bc4-1111-4222-8333-444455556666",
+   "width": 640,
+   "height": 480,
+   "fps": 15.0,
+   "video_bitrate_kbps": 512,
+   "audio_bitrate_kbps": 64,
+   "server_port": 12999,
+   "manufacturer": "Evil <Cam> & \"Co\""
+  },
+  "service": "media",
+  "request": "<e:Envelope xmlns:e=\"http://schemas.xmlsoap.org/soap/envelope/\"><e:Body><GetProfiles xmlns=\"http://www.onvif.org/ver10/media/wsdl\"/></e:Body></e:Envelope>",
+  "host": "192.168.1.10",
+  "port": 12999,
+  "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"\n               xmlns:trt=\"http://www.onvif.org/ver10/media/wsdl\"\n               xmlns:tt=\"http://www.onvif.org/ver10/schema\">\n  <soap:Body><trt:NoneResponse/></soap:Body>\n</soap:Envelope>"
+ }
+]

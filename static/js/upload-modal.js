@@ -663,6 +663,12 @@ async function uploadVideo(file, videoParams, cameraCount = 1, subProfile = fals
     formData.append('sub_profile', subProfile);
     formData.append('camera_name', cameraName);
 
+    // Network mode (only offered when the server supports per-camera IPs)
+    const networkModeRow = document.getElementById('networkModeRow');
+    if (networkModeRow && !networkModeRow.hidden) {
+        formData.append('network_mode', document.getElementById('networkMode').value);
+    }
+
     // Send specific video parameters (no preset concept on the backend)
     formData.append('width', videoParams.width);
     formData.append('height', videoParams.height);

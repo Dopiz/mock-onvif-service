@@ -2204,3 +2204,19 @@ main {
         font-size: 0.6rem;
     }
 }
+/* Network mode picker in the upload modal */
+.network-mode-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.network-mode-row[hidden] {
+    display: none;
+}
+
+.network-mode-row label {
+    font-size: 13px;
+    white-space: nowrap;
+}

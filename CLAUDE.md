@@ -260,6 +260,27 @@ That's everything. There is no other state.
 
 ---
 
+## Rust version (`rust/`)
+
+`rust/` is a rewrite of this service as a single binary (axum + tokio). It is developed alongside the Python code, which stays the reference until the Rust version has been validated against real NVRs. Read `rust/README.md` first: it has the module map and the list of behaviour differences.
+
+- **Shared with Python:** `data/service.db` (Rust adds a nullable `net_mode` column; Python ignores it), the Web UI in `static/` (compiled into the Rust binary), env var names, REST shapes.
+- **SOAP responses must stay byte-identical** to `app/onvif_handlers.py`. `rust/tests/golden/soap_cases.json` is generated from the Python handlers by `rust/tests/golden/generate.py`; if you change a SOAP response, change both implementations and regenerate.
+- **No globals:** state lives in `App` (`rust/src/app.rs`), passed as `Arc<App>`. Tests build their own `App`.
+- **Multi-step flows use `Rollback`** (`rust/src/rollback.rs`), the counterpart of `ExitStack`: push the undo action right after each acquisition.
+- **Subprocesses** go through `rust/src/supervisor.rs` only. ONVIF is in-process (no subprocess, no PID).
+- **Network modes** (`port` / `ip` / `group_ip`) and IP sources (`alias` / `macvlan`) live in `rust/src/ipnet.rs` + `lifecycle.rs`. System commands go through `ipnet::Runner` so tests can fake them.
+- **Frontend changes** in `static/` must keep working with both backends (feature-detect via `GET /config`, e.g. `network_modes`).
+
+```bash
+cd rust
+cargo test                  # unit + end-to-end (needs ffmpeg; prints SKIPPED otherwise)
+cargo clippy --all-targets  # must be warning-free
+cargo build --release
+```
+
+---
+
 ## Reference: full code review
 
 See `REVIEW_REPORT.html` for the original audit + implementation status (`FIXED` / `PARTIAL` / `OPEN` tags on every finding, plus the per-layer disk retention matrix).

@@ -30,3 +30,6 @@ Thumbs.db
 # Internal review artifacts (kept local)
 REVIEW_REPORT.html
 CODE_QUALITY_REVIEW.md
+
+# Rust build output
+rust/target/

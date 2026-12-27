@@ -64,13 +64,15 @@ function createBatchCameraCard(cameras, sharedVideoId) {
 
     // macvlan: every camera shares port 80, ports differ only by IP, so a "port
     // range" is meaningless. Show "Click to check" pointing into the modal.
-    const isMacvlan = !!firstCamera.camera_ip;
+    // A group IP is shared by the whole batch, so there the port range is
+    // what tells cameras apart, as in standard mode.
+    const isMacvlan = !!firstCamera.camera_ip && firstCamera.network_mode !== 'group_ip';
     const minPort = sortedCameras[0].onvif_port;
     const maxPort = sortedCameras[sortedCameras.length - 1].onvif_port;
 
     const infoRows = isMacvlan
         ? renderInfoRow('NAME', firstCamera.manufacturer || 'MockONVIF')
-          + renderInfoRow('ONVIF PORT', '80')
+          + renderInfoRow('ONVIF PORT', String(minPort))
           + renderInfoRow('CAMERA IP', 'Click to check', 'click-to-expand')
         : renderInfoRow('NAME', firstCamera.manufacturer || 'MockONVIF')
           + renderInfoRow('ONVIF PORT', `${minPort} - ${maxPort}`);
@@ -140,9 +142,12 @@ function createBatchCameraItem(camera, index) {
     const shortId = escapeHtml(camera.id.substring(0, 8));
     // macvlan: show the camera's LAN IP — that's what differentiates cameras
     // when every port is 80. Standard mode still shows port.
-    const subtitle = camera.camera_ip
-        ? `IP: ${camera.camera_ip}`
-        : `Port: ${camera.onvif_port}`;
+    let subtitle = `Port: ${camera.onvif_port}`;
+    if (camera.camera_ip) {
+        subtitle = camera.network_mode === 'group_ip'
+            ? `${camera.camera_ip}:${camera.onvif_port}`
+            : `IP: ${camera.camera_ip}`;
+    }
 
     return `
         <div class="batch-camera-item" data-camera-id="${escapeHtml(camera.id)}">

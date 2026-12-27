@@ -35,6 +35,26 @@ function applyConfigToUi() {
         extendLabel.textContent =
             `Extend last frame by ${state.config.extend_frame_duration} seconds (freeze frame)`;
     }
+
+    // Network mode picker: only when the server offers more than one mode
+    const modes = state.config.network_modes || [];
+    const modeRow = document.getElementById('networkModeRow');
+    const modeSelect = document.getElementById('networkMode');
+    if (modeRow && modeSelect && modes.length > 1) {
+        const labels = {
+            port: 'Host IP, one port per camera',
+            ip: 'One LAN IP per camera',
+            group_ip: 'One LAN IP for this upload, one port per camera',
+        };
+        modeSelect.replaceChildren(...modes.map((mode) => {
+            const option = document.createElement('option');
+            option.value = mode;
+            option.textContent = labels[mode] || mode;
+            return option;
+        }));
+        modeSelect.value = state.config.default_network_mode || modes[0];
+        modeRow.hidden = false;
+    }
 }
 
 function setupRefreshButton() {

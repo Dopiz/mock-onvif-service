@@ -1,0 +1,35 @@
+# systemd unit for running the binary directly on a Linux host / VM.
+#
+#   sudo install -m 755 rust/target/release/mock-onvif /usr/local/bin/
+#   sudo useradd --system --home /var/lib/mock-onvif --create-home mockcam
+#   sudo install -m 644 rust/deploy/mock-onvif.service /etc/systemd/system/
+#   sudo install -m 640 .env.example /etc/mock-onvif.env    # then edit it
+#   sudo systemctl enable --now mock-onvif
+#
+# Needs `ffmpeg` on the PATH and a mediamtx RTSP server (MEDIAMTX_HOST /
+# MEDIAMTX_PORT, default 127.0.0.1:8554).
+
+[Unit]
+Description=Mock ONVIF Camera Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mockcam
+Group=mockcam
+# data/ and logs/ are created here
+WorkingDirectory=/var/lib/mock-onvif
+EnvironmentFile=-/etc/mock-onvif.env
+ExecStart=/usr/local/bin/mock-onvif
+Restart=on-failure
+RestartSec=3
+# Stopping signals every FFmpeg child and takes about a second
+TimeoutStopSec=30
+# Per-camera IPs (CAMERA_IP_SOURCE=alias|macvlan) change the host's
+# interfaces and listen on port 80. Not needed in plain port mode.
+# macvlan with DHCP runs dhclient, which needs root: use User=root for that.
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

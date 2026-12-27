@@ -1,0 +1,73 @@
+# Host networking: per-camera LAN IPs on a Linux host / VM.
+#
+#   docker compose -f rust/docker-compose.hostnet.yml up -d
+#
+# Standalone file (not an overlay). Both containers share the host's network
+# stack, so the service can add IPs to the host NIC and mediamtx answers RTSP
+# on every one of them.
+#
+# Set at least the IP range in .env (see .env.example):
+#   CAMERA_IP_START=192.168.1.201
+#   CAMERA_IP_END=192.168.1.250
+#   CAMERA_IP_SUBNET=192.168.1.0/24
+# Keep the range outside your router's DHCP pool.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "5"
+
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mock-camera-mediamtx
+    restart: unless-stopped
+    logging: *default-logging
+    network_mode: host
+    volumes:
+      - ../mediamtx.yml:/mediamtx.yml:ro
+    mem_limit: 512m
+    cpus: "1.0"
+
+  mock-camera:
+    build:
+      context: ..
+      dockerfile: rust/Dockerfile
+    container_name: mock-camera-service
+    restart: unless-stopped
+    logging: *default-logging
+    stop_grace_period: 30s
+    depends_on:
+      - mediamtx
+    network_mode: host
+    # Adding IPs / interfaces needs root with NET_ADMIN; port 80 needs
+    # NET_BIND_SERVICE.
+    user: "0"
+    cap_add:
+      - NET_ADMIN
+      - NET_BIND_SERVICE
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+    environment:
+      - MEDIAMTX_HOST=127.0.0.1
+      - MEDIAMTX_PORT=${MEDIAMTX_PORT:-8554}
+      - SERVER_HOST=${SERVER_HOST:-0.0.0.0}
+      - SERVER_PORT=${SERVER_PORT:-9999}
+      - EXTERNAL_IP=${EXTERNAL_IP:-}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-500}
+      # alias   = extra IPs on the NIC (shared MAC, works on any VM)
+      # macvlan = one sub-interface + MAC per IP (needs promiscuous mode /
+      #           MAC spoofing allowed on the VM's virtual switch)
+      - CAMERA_IP_SOURCE=${CAMERA_IP_SOURCE:-alias}
+      - CAMERA_IP_IFACE=${CAMERA_IP_IFACE:-}
+      - CAMERA_IP_DHCP=${CAMERA_IP_DHCP:-false}
+      - CAMERA_IP_SUBNET=${CAMERA_IP_SUBNET:-192.168.0.0/24}
+      - CAMERA_IP_START=${CAMERA_IP_START:-192.168.0.201}
+      - CAMERA_IP_END=${CAMERA_IP_END:-192.168.0.250}
+      - CAMERA_IP_ONVIF_PORT=${CAMERA_IP_ONVIF_PORT:-80}
+      # mediamtx shares the host network, so RTSP works on each camera's IP
+      - RTSP_USE_CAMERA_IP=true
+    mem_limit: 4g
+    cpus: "4.0"

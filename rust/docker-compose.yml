@@ -1,0 +1,64 @@
+# Bridge mode: every camera on the host IP, one ONVIF port each.
+#
+#   docker compose -f rust/docker-compose.yml up -d
+#
+# Data and logs live in the repository root (../data, ../logs), the same
+# place the Python service uses, so an existing database is picked up as-is.
+
+# Without a bounded log driver the Docker daemon's json-file log grows
+# without limit (it once filled a production disk). Non-optional.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "5"
+
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mock-camera-mediamtx
+    restart: unless-stopped
+    logging: *default-logging
+    ports:
+      - "8554:8554"
+    volumes:
+      - ../mediamtx.yml:/mediamtx.yml:ro
+    networks:
+      - mock-camera-network
+    mem_limit: 512m
+    cpus: "1.0"
+
+  mock-camera:
+    build:
+      context: ..
+      dockerfile: rust/Dockerfile
+    container_name: mock-camera-service
+    restart: unless-stopped
+    logging: *default-logging
+    stop_grace_period: 30s
+    depends_on:
+      - mediamtx
+    ports:
+      - "${SERVER_PORT:-9999}:${SERVER_PORT:-9999}"
+      - "12000-12999:12000-12999"
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+    environment:
+      - MEDIAMTX_HOST=${MEDIAMTX_HOST:-mediamtx}
+      - MEDIAMTX_PORT=${MEDIAMTX_PORT:-8554}
+      - SERVER_HOST=${SERVER_HOST:-0.0.0.0}
+      - SERVER_PORT=${SERVER_PORT:-9999}
+      # Host IP that NVRs can reach (otherwise they get the container's bridge IP)
+      - EXTERNAL_IP=${EXTERNAL_IP:-}
+      - MAX_UPLOAD_MB=${MAX_UPLOAD_MB:-500}
+      - WATCHDOG_ENABLED=${WATCHDOG_ENABLED:-true}
+      - WATCHDOG_INTERVAL_SECONDS=${WATCHDOG_INTERVAL_SECONDS:-15}
+    networks:
+      - mock-camera-network
+    mem_limit: 4g
+    cpus: "4.0"
+
+networks:
+  mock-camera-network:
+    driver: bridge

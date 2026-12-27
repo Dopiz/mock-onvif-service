@@ -12,6 +12,8 @@ An application that transforms video files into RTSP streams with ONVIF support,
 - 🔄 Automatic camera configuration save and restore
 - 🚀 Support multiple cameras running simultaneously
 
+> **Rust version available.** [`rust/`](rust/README.md) contains a rewrite as a single ~5 MB binary: same Web UI, REST API, database and ONVIF responses, ONVIF served in-process (no per-camera Python process), and per-camera LAN IPs without macvlan (IP alias), selectable per upload. See [rust/README.md](rust/README.md) to build and deploy it.
+
 ---
 
 ## 🖥️ System Requirements
